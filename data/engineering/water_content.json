@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "domain": "Water Content, Slump/Shape Adjustments, Moisture Corrections, and Workability",
+    "primary_sources": [
+      "IS 10262 : 2019 (Second Revision, January 2019)",
+      "IS 456 : 2000 (Fourth Revision, Tenth Reprint April 2007 incl. Amend 1 & 2, plus Amend 3 Aug 2007)"
+    ]
+  },
+  "base_water_content_50mm_slump": {
+    "ordinary_and_standard_concrete": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "5.3", "table": "Table 4", "pdf_page": 7},
+      "conditions": "For angular coarse aggregate, saturated surface dry (SSD) condition, 50 mm slump, without chemical admixtures.",
+      "units": "kg/m^3",
+      "values_by_msa_mm": {
+        "10": 208,
+        "20": 186,
+        "40": 165
+      }
+    },
+    "high_strength_concrete": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "6.2.4", "table": "Table 7", "pdf_page": 10},
+      "conditions": "Maximum water content for well-shaped, clean, angular, well-graded coarse aggregate, SSD condition, 50 mm slump, without chemical admixtures.",
+      "units": "kg/m^3",
+      "values_by_msa_mm": {
+        "10.0": 200,
+        "12.5": 195,
+        "20.0": 186
+      }
+    },
+    "mass_concrete_non_air_entrained": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "9.4", "table": "Table 12", "pdf_page": 15},
+      "conditions": "For angular coarse aggregate, SSD condition, 50 mm slump, non-air-entrained.",
+      "units": "kg/m^3",
+      "values_by_msa_mm": {
+        "40": 165,
+        "80": 145,
+        "150": 125
+      },
+      "air_entrained_reduction_kg_per_m3": 8
+    },
+    "self_compacting_concrete": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "8.1 Note, 8.3(b)", "pdf_pages": [13, 14]},
+      "water_content_range_kg_per_m3": {"min": 150, "max": 210},
+      "water_to_powder_ratio_by_volume": {"min": 0.85, "max": 1.10},
+      "powder_definition": "Materials of particle size smaller than 0.125 mm (cement + mineral admixtures + aggregate < 0.125 mm)."
+    }
+  },
+  "aggregate_shape_water_adjustments": {
+    "ordinary_and_standard_concrete": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "5.3", "pdf_page": 7},
+      "units": "kg/m^3 (subtraction from Table 4 base water content at 50 mm slump)",
+      "reductions": {
+        "angular": 0,
+        "sub_angular": 10,
+        "gravel_with_some_crushed_particles": 15,
+        "rounded_gravel": 20
+      }
+    },
+    "mass_concrete": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "9.4", "pdf_page": 15},
+      "units": "kg/m^3 (subtraction from Table 12 base water content for rounded gravel)",
+      "rounded_gravel_reductions_by_msa_mm": {
+        "40": 20,
+        "80": 15,
+        "150": 10
+      },
+      "missing_data_note": "Cl. 9.4 does not state explicit reductions for sub-angular or partially crushed aggregates for 80 mm / 150 mm MSA."
+    },
+    "high_strength_concrete": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "6.2.4", "pdf_page": 10},
+      "note": "No explicit shape-based kg deductions are provided in Cl. 6.2.4; water requirement must be established by trials when aggregate shape/texture differs from clean angular coarse aggregate."
+    }
+  },
+  "slump_water_adjustment": {
+    "rule_type": "code_guideline",
+    "source": {"document": "IS 10262", "edition": "2019", "clause": "5.3, 6.2.4, 9.4", "pdf_pages": [7, 10, 15]},
+    "reference_slump_mm": 50,
+    "rate_percent_per_25mm_slump": 3.0,
+    "equation": "W_slump = W_base * (1 + 0.03 * (slump_mm - 50) / 25)",
+    "order_of_operations_note": "In IS 10262:2019 Annexes A, B, C, D, water is first adjusted from 50 mm to target slump, and THEN reduced by the chemical admixture water-reduction percentage. In Annex F (50 mm slump), the rounded-aggregate 10 kg reduction is applied directly at 50 mm. When both aggregate shape reduction and slump adjustment apply, shape reduction is defined relative to Table 4/12 at 50 mm slump before slump/admixture scaling."
+  },
+  "admixture_water_reduction": {
+    "rule_type": "code_guideline",
+    "source": {"document": "IS 10262", "edition": "2019", "clause": "5.3, 6.2.4, 9.4, Annex G-3", "pdf_pages": [7, 10, 15, 38]},
+    "equation": "W_net = W_slump * (1 - water_reduction_percent / 100)",
+    "typical_ranges_percent": {
+      "water_reducing_plasticizer_cl_5_3": {"min": 5, "max": 10},
+      "water_reducing_plasticizer_annex_g3": {"min": 8, "max": 12},
+      "superplasticizer_cl_5_3": {"min": 20, "max": 30, "note": "20 to 30 percent and above"},
+      "superplasticizer_annex_g3": {"min": 15, "max": 30, "note": "15 to 30 percent and more"},
+      "pce_superplasticizer_cl_6_1_4_and_g3": {"min": 30, "max": null, "note": "30 percent and above"}
+    },
+    "liquid_admixture_water_contribution_rule": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "5.1.1 Note, 6.2.4 Note", "pdf_pages": [5, 10]},
+      "rule": "When water-cement ratio is on the upper limits of durability clause, water content contributed by liquid admixtures shall also be considered in the calculations."
+    }
+  },
+  "aggregate_moisture_and_absorption_corrections": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {
+      "document": "IS 10262",
+      "edition": "2019",
+      "clause": "Annex A-10 Note, A-11, Annex B-2(j), B-11",
+      "pdf_pages": [20, 21, 24],
+      "cross_reference": "IS 456:2000 Cl. 10.2.5 (PDF page 37)"
+    },
+    "dry_aggregate_equations": {
+      "M_dry": "M_SSD / (1 + absorption_percent / 100)",
+      "water_absorbed_by_aggregate": "M_SSD - M_dry",
+      "W_added": "W_net + (M_CA_SSD - M_CA_dry) + (M_FA_SSD - M_FA_dry)"
+    },
+    "wet_aggregate_equations": {
+      "free_moisture_percent": "total_moisture_percent - absorption_percent",
+      "M_wet": "M_SSD * (1 + free_moisture_percent / 100)",
+      "free_water_contributed_by_aggregate": "M_wet - M_SSD",
+      "W_added": "W_net - (M_CA_wet - M_CA_SSD) - (M_FA_wet - M_FA_SSD)"
+    },
+    "nominal_mix_surface_water_estimates": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "10.2.5", "table": "Table 10", "pdf_page": 37},
+      "applicability": "Only for nominal mixes in the absence of exact test data per IS 2386 (Part 3).",
+      "values": [
+        {"condition": "Very wet sand", "percent_by_mass": 7.5, "litres_per_m3": 120},
+        {"condition": "Moderately wet sand", "percent_by_mass": 5.0, "litres_per_m3": 80},
+        {"condition": "Moist sand", "percent_by_mass": 2.5, "litres_per_m3": 40},
+        {"condition": "Moist gravel or crushed rock", "percent_by_mass_range": [1.25, 2.5], "litres_per_m3_range": [20, 40]}
+      ]
+    }
+  },
+  "workability_classifications": {
+    "standard_concrete_slump": {
+      "rule_type": "code_guideline",
+      "source": {
+        "document": "IS 456",
+        "edition": "2000 (amended by Amend No. 1 June 2001 and Amend No. 3 August 2007)",
+        "clause": "7.1, 7.1.1, 7.1.2",
+        "pdf_page": 30,
+        "amendment_pdf_pages": [11, 18]
+      },
+      "categories": [
+        {
+          "degree_of_workability": "Very low",
+          "placing_conditions": ["Blinding concrete", "Shallow sections", "Pavements using pavers"],
+          "slump_mm": null,
+          "compacting_factor": [0.75, 0.80]
+        },
+        {
+          "degree_of_workability": "Low",
+          "placing_conditions": ["Mass concrete", "Lightly reinforced sections in slabs, beams, walls, columns", "Floors", "Hand placed pavements", "Canal lining", "Strip footings"],
+          "slump_mm": [25, 75]
+        },
+        {
+          "degree_of_workability": "Medium",
+          "placing_conditions": ["Heavily reinforced sections in slabs, beams, walls, columns"],
+          "slump_mm": [50, 100]
+        },
+        {
+          "degree_of_workability": "Medium",
+          "placing_conditions": ["Slipform work", "Pumped concrete"],
+          "slump_mm": [75, 100]
+        },
+        {
+          "degree_of_workability": "High",
+          "placing_conditions": ["Trench fill"],
+          "slump_mm": [100, 150],
+          "amendment_note": "Amendment No. 1 (June 2001) included 'In-situ piling', which was subsequently deleted by Amendment No. 3 (Aug 2007, PDF page 18)."
+        },
+        {
+          "degree_of_workability": "Very high",
+          "placing_conditions": ["Tremie concrete"],
+          "slump_mm": null,
+          "measurement_method": "Flow determination per IS 9103 (Cl. 7.1.2)."
+        }
+      ]
+    },
+    "scc_fresh_property_classes": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "7.2.1 to 7.2.4", "pdf_pages": [12, 13]},
+      "slump_flow_classes": {
+        "SF1": {"min_mm": 550, "max_mm": 650},
+        "SF2": {"min_mm": 660, "max_mm": 750},
+        "SF3": {"min_mm": 760, "max_mm": 850},
+        "is_456_annex_j_min_mm": 600
+      },
+      "passing_ability_l_box_min_h2_over_h1": 0.8,
+      "segregation_resistance_sieve_percent": {
+        "SR1": {"min": 15, "max": 20},
+        "SR2": {"max": 15, "tall_vertical_recommended_max": 10}
+      },
+      "viscosity_v_funnel_seconds": {
+        "V1": {"max": 8},
+        "V2": {"min": 8, "max": 25}
+      }
+    }
+  },
+  "nominal_mix_water_limits": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 456", "edition": "2000", "clause": "9.3, 9.3.1", "table": "Table 9", "pdf_page": 36},
+    "note": "Only permitted for M20 or lower with Engineer-in-Charge permission (Cl. 9.1.1b).",
+    "proportions_per_50kg_cement": [
+      {"grade": "M5", "max_total_dry_aggregate_kg": 800, "max_water_litres": 60},
+      {"grade": "M7.5", "max_total_dry_aggregate_kg": 625, "max_water_litres": 45},
+      {"grade": "M10", "max_total_dry_aggregate_kg": 480, "max_water_litres": 34},
+      {"grade": "M15", "max_total_dry_aggregate_kg": 330, "max_water_litres": 32},
+      {"grade": "M20", "max_total_dry_aggregate_kg": 250, "max_water_litres": 30}
+    ],
+    "fa_to_ca_ratio_by_mass": {"general": "1:2", "upper_limit": "1:1.5", "lower_limit": "1:2.5"}
+  }
+}

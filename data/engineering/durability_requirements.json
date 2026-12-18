@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "domain": "Durability Requirements, Exposure Limits, Cover, Sulphates, Chlorides, Water Quality, and Curing",
+    "primary_sources": [
+      "IS 456 : 2000 (Fourth Revision, Tenth Reprint April 2007 incl. Amend 1 & 2, plus Amend 3 Aug 2007)",
+      "IS 10262 : 2019 (Second Revision, January 2019)"
+    ]
+  },
+  "environmental_exposure_conditions": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 456", "edition": "2000", "clause": "8.2.2.1, 35.3.2", "table": "Table 3", "pdf_page": 31},
+    "classes": [
+      {
+        "level": "Mild",
+        "description": "Concrete surfaces protected against weather or aggressive conditions, except those situated in coastal area."
+      },
+      {
+        "level": "Moderate",
+        "description": "Concrete surfaces sheltered from severe rain or freezing whilst wet; Concrete exposed to condensation and rain; Concrete continuously under water; Concrete in contact or buried under non-aggressive soil/ground water; Concrete surfaces sheltered from saturated salt air in coastal area."
+      },
+      {
+        "level": "Severe",
+        "description": "Concrete surfaces exposed to severe rain, alternate wetting and drying or occasional freezing whilst wet or severe condensation; Concrete completely immersed in sea water; Concrete exposed to coastal environment."
+      },
+      {
+        "level": "Very severe",
+        "description": "Concrete surfaces exposed to sea water spray, corrosive fumes or severe freezing conditions whilst wet; Concrete in contact with or buried under aggressive sub-soil/ground water."
+      },
+      {
+        "level": "Extreme",
+        "description": "Surface of members in tidal zone; Members in direct contact with liquid/solid aggressive chemicals."
+      }
+    ]
+  },
+  "exposure_mix_limits_20mm_msa": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 456", "edition": "2000", "clause": "6.1.2, 8.2.4.1, 9.1.2", "table": "Table 5", "pdf_page": 33},
+    "reference_msa_mm": 20,
+    "aggregate_type": "Normal weight aggregates",
+    "plain_concrete": {
+      "Mild": {"min_cement_kg_m3": 220, "max_free_w_c": 0.60, "min_grade": null, "note": "Minimum grade not specified for plain concrete under Mild exposure (Table 5 Note 2)."},
+      "Moderate": {"min_cement_kg_m3": 240, "max_free_w_c": 0.60, "min_grade": "M15"},
+      "Severe": {"min_cement_kg_m3": 250, "max_free_w_c": 0.50, "min_grade": "M20"},
+      "Very severe": {"min_cement_kg_m3": 260, "max_free_w_c": 0.45, "min_grade": "M20"},
+      "Extreme": {"min_cement_kg_m3": 280, "max_free_w_c": 0.40, "min_grade": "M25"}
+    },
+    "reinforced_concrete": {
+      "Mild": {"min_cement_kg_m3": 300, "max_free_w_c": 0.55, "min_grade": "M20"},
+      "Moderate": {"min_cement_kg_m3": 300, "max_free_w_c": 0.50, "min_grade": "M25"},
+      "Severe": {"min_cement_kg_m3": 320, "max_free_w_c": 0.45, "min_grade": "M30"},
+      "Very severe": {"min_cement_kg_m3": 340, "max_free_w_c": 0.45, "min_grade": "M35"},
+      "Extreme": {"min_cement_kg_m3": 360, "max_free_w_c": 0.40, "min_grade": "M40"}
+    },
+    "notes": [
+      "Table 5 Note 1 (PDF page 33): Cement content is irrespective of grade of cement and is inclusive of mineral additions in Cl. 5.2 (fly ash, GGBS) if suitability is established and amounts do not exceed limits in IS 1489 (Part 1) and IS 455 respectively.",
+      "Cl. 6.1.3 (as modified by Amendment No. 3, PDF page 18): Concrete of grades lower than Table 5 may be used for lean concrete, foundation for masonry walls or temporary reinforced concrete construction."
+    ]
+  },
+  "minimum_cement_adjustment_by_msa": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 456", "edition": "2000", "clause": "8.2.4.1", "table": "Table 6", "pdf_page": 34},
+    "adjustments_kg_per_m3": {
+      "10": 40,
+      "20": 0,
+      "40": -30
+    },
+    "unlisted_sizes_note": "Table 6 specifies only 10, 20, and 40 mm MSA. In IS 10262:2019 Annex F-7 (PDF page 35), the -30 kg/m^3 adjustment for 40 mm MSA is applied to 150 mm MSA mass concrete (240 - 30 = 210 kg/m^3). Intermediate/other sizes (e.g., 12.5 mm) have no code-specified adjustment in Table 6."
+  },
+  "maximum_cement_content": {
+    "rule_type": "code_guideline",
+    "source": {
+      "document": "IS 456",
+      "edition": "2000",
+      "clause": "8.2.4.2",
+      "pdf_page": 32,
+      "cross_reference": "IS 10262:2019 Cl. 5.4.1, 6.2.6, 9.6.1 (PDF pages 7, 10, 16)"
+    },
+    "max_opc_cement_kg_per_m3": 450,
+    "exclusion": "Fly ash and ground granulated blast furnace slag (GGBS) are excluded from the 450 kg/m^3 cap (IS 456 Cl. 8.2.4.2; IS 10262:2019 Annex D-7 checks OPC = 428 kg/m^3 <= 450 kg/m^3 while total cementitious = 535 kg/m^3).",
+    "override_condition": "May be exceeded only if special consideration is given in design to increased risk of drying shrinkage cracking (thin sections), early thermal cracking, and alkali-silica reaction."
+  },
+  "sulphate_attack_requirements": {
+    "rule_type": "code_guideline",
+    "source": {
+      "document": "IS 456",
+      "edition": "2000 (amended by Amend No. 1 June 2001)",
+      "clause": "8.2.2.4, 9.1.2",
+      "table": "Table 4",
+      "pdf_page": 32,
+      "amendment_pdf_page": 11
+    },
+    "reference_concrete": "Dense, fully compacted concrete made with 20 mm nominal maximum size aggregates complying with IS 383, near-neutral ground water pH 6 to 9.",
+    "classes": [
+      {
+        "class": 1,
+        "soil_total_so3_percent": "Traces (< 0.2)",
+        "soil_2_1_extract_so3_g_per_l": "< 1.0",
+        "groundwater_so3_g_per_l": "< 0.3",
+        "options": [
+          {
+            "cement_types": ["OPC", "PSC", "PPC"],
+            "min_cement_kg_m3": 280,
+            "max_free_w_c": 0.55
+          }
+        ]
+      },
+      {
+        "class": 2,
+        "soil_total_so3_percent": "0.2 to 0.5",
+        "soil_2_1_extract_so3_g_per_l": "1.0 to 1.9",
+        "groundwater_so3_g_per_l": "0.3 to 1.2",
+        "options": [
+          {
+            "cement_types": ["OPC", "PSC", "PPC"],
+            "min_cement_kg_m3": 330,
+            "max_free_w_c": 0.50
+          },
+          {
+            "cement_types": ["Supersulphated cement", "Sulphate resisting Portland cement"],
+            "min_cement_kg_m3": 310,
+            "max_free_w_c": 0.50
+          }
+        ]
+      },
+      {
+        "class": 3,
+        "soil_total_so3_percent": "0.5 to 1.0",
+        "soil_2_1_extract_so3_g_per_l": "1.9 to 3.1",
+        "groundwater_so3_g_per_l": "1.2 to 2.5",
+        "options": [
+          {
+            "cement_types": ["Supersulphated cement", "Sulphate resisting Portland cement"],
+            "min_cement_kg_m3": 330,
+            "max_free_w_c": 0.50
+          },
+          {
+            "cement_types": ["PPC", "PSC"],
+            "min_cement_kg_m3": 350,
+            "max_free_w_c": 0.45
+          }
+        ]
+      },
+      {
+        "class": 4,
+        "soil_total_so3_percent": "1.0 to 2.0",
+        "soil_2_1_extract_so3_g_per_l": "3.1 to 5.0",
+        "groundwater_so3_g_per_l": "2.5 to 5.0",
+        "options": [
+          {
+            "cement_types": ["Supersulphated cement", "Sulphate resisting Portland cement"],
+            "min_cement_kg_m3": 370,
+            "max_free_w_c": 0.45
+          }
+        ]
+      },
+      {
+        "class": 5,
+        "soil_total_so3_percent": "> 2.0",
+        "soil_2_1_extract_so3_g_per_l": "> 5.0",
+        "groundwater_so3_g_per_l": "> 5.0",
+        "options": [
+          {
+            "cement_types": ["Sulphate resisting Portland cement with protective coatings", "Supersulphated cement with protective coatings"],
+            "min_cement_kg_m3": 400,
+            "max_free_w_c": 0.40,
+            "protective_lining_required": "Polyethylene/polychloroprene sheet, or asphalt/chlorinated rubber/epoxy/polyurethane coating (Cl. 8.2.2.4)."
+          }
+        ]
+      }
+    ],
+    "special_notes": {
+      "supersulphated_temp_limit_c": 40,
+      "supersulphated_acid_min_ph": 3.5,
+      "psc_high_slag_threshold_percent": 50,
+      "chloride_plus_sulphate_rule": "Where chloride is encountered along with sulphates in soil/groundwater, use OPC with C3A 5 to 8% instead of SRPC, or PSC (IS 455) with >50% slag / OPC+slag blend (Table 4 Note 7)."
+    }
+  },
+  "chloride_and_sulphate_content_in_concrete": {
+    "total_chloride_limits": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "8.2.5.2", "table": "Table 7", "pdf_page": 34},
+      "units": "kg/m^3 of concrete (total acid-soluble chloride as Cl at time of placing)",
+      "limits": {
+        "prestressed_or_steam_cured_with_metal": 0.4,
+        "reinforced_or_plain_with_embedded_metal": 0.6,
+        "plain_without_embedded_metal": 3.0
+      }
+    },
+    "total_sulphate_limit": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "8.2.5.3", "pdf_page": 33},
+      "max_water_soluble_so3_percent_by_mass_of_cement": 4.0,
+      "exemption": "Does not apply to concrete made with supersulphated cement complying with IS 6909."
+    }
+  },
+  "sea_water_and_coastal_concrete": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 456", "edition": "2000", "clause": "5.4.3, 8.2.8", "pdf_pages": [27, 34]},
+    "min_grade_plain": "M20",
+    "min_grade_reinforced": "M30",
+    "mixing_with_sea_water": "Not recommended; prohibited for concrete with embedded steel; permitted only in unavoidable cases for plain concrete with no embedded steel (Cl. 5.4.3).",
+    "prohibited_aggregates": ["slag", "broken brick", "soft limestone", "soft sandstone", "porous or weak aggregates"]
+  },
+  "freezing_and_thawing_air_content": {
+    "structural_concrete_below_m50": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "8.2.2.3", "pdf_page": 31},
+      "total_air_content_percent": {
+        "20_mm_msa": {"mean": 5.0, "tolerance": 1.0},
+        "40_mm_msa": {"mean": 4.0, "tolerance": 1.0}
+      }
+    },
+    "mass_concrete_air_entrainment": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "9.4", "pdf_page": 15},
+      "recommended_total_air_percent": {
+        "80_mm_msa": {"min": 3.5, "max": 4.5},
+        "150_mm_msa": {"min": 3.0, "max": 4.0}
+      },
+      "wet_sieved_40mm_adjustment_percent": {"min": 1.5, "max": 2.0}
+    }
+  },
+  "mixing_and_curing_water_limits": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 456", "edition": "2000", "clause": "5.4, 5.4.1, 5.4.2", "table": "Table 1", "pdf_pages": [27, 28]},
+    "min_ph": 6.0,
+    "acidity_limit_ml_0_02N_NaOH_per_100ml": 5.0,
+    "alkalinity_limit_ml_0_02N_H2SO4_per_100ml": 25.0,
+    "max_solids_mg_per_l": {
+      "organic": 200,
+      "inorganic": 3000,
+      "sulphates_as_so3": 400,
+      "chlorides_as_cl_plain_no_metal": 2000,
+      "chlorides_as_cl_reinforced": 500,
+      "suspended_matter": 2000
+    },
+    "performance_checks_if_doubtful": {
+      "min_28d_cube_strength_percent_of_distilled_control": 90,
+      "min_initial_setting_time_min": 30,
+      "max_initial_setting_time_diff_from_control_min": 30
+    }
+  },
+  "nominal_cover_for_durability": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 456", "edition": "2000", "clause": "26.4.1, 26.4.2, 26.4.2.1, 26.4.2.2", "table": "Table 16", "pdf_pages": [59, 60]},
+    "units": "mm",
+    "minimum_cover_by_exposure": {
+      "Mild": 20,
+      "Moderate": 30,
+      "Severe": 45,
+      "Very severe": 50,
+      "Extreme": 75
+    },
+    "adjustments_and_overrides": {
+      "mild_small_bars_reduction_mm": -5,
+      "mild_small_bars_condition": "Main reinforcement up to 12 mm diameter in Mild exposure (Table 16 Note 1).",
+      "severe_very_severe_high_grade_reduction_mm": -5,
+      "severe_very_severe_high_grade_condition": "Concrete grade M35 and above in Severe or Very severe exposure (Table 16 Note 3).",
+      "columns_min_cover_mm": 40,
+      "columns_small_section_exception": "25 mm allowed if minimum column dimension <= 200 mm and reinforcing bars <= 12 mm (Cl. 26.4.2.1).",
+      "footings_min_cover_mm": 50,
+      "bar_diameter_floor": "Nominal cover shall not be less than the diameter of the bar (Cl. 26.4.1).",
+      "site_tolerance_mm": {"plus": 10, "minus": 0}
+    }
+  },
+  "curing_and_underwater_rules": {
+    "moist_curing_min_days": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "13.5, 13.5.1", "pdf_page": 40},
+      "ordinary_portland_cement": 7,
+      "mineral_admixtures_or_blended_cements": 10,
+      "hot_and_dry_weather": 10,
+      "recommended_extended_for_blended_cements": 14,
+      "supersulphated_cement": 7
+    },
+    "underwater_concreting": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "14.2.2", "pdf_page": 40},
+      "max_w_c": 0.60,
+      "min_cement_kg_m3_for_40mm_msa": 350
+    },
+    "crack_width_limits_mm": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "35.3.2", "pdf_page": 80},
+      "protected_general": 0.3,
+      "weather_moisture_soil_exposed": 0.2,
+      "severe_aggressive": 0.1
+    }
+  }
+}

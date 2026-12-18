@@ -1,0 +1,44 @@
+# Python, virtual environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Copyrighted BIS reference PDFs & textbooks (kept local, excluded from public repo)
+references/*.pdf
+references/*.PDF
+references/*.epub
+references/*.djvu
+references/*.doc*
+!references/.gitkeep
+
+# Local SQLite database, secrets, temporary & generated files
+database/*.db
+database/*.sqlite*
+!database/.gitkeep
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+reports/*.pdf
+reports/*.xlsx
+reports/*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

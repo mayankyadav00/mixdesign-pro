@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "domain": "Supplementary Cementitious Materials (Fly Ash, GGBS, Silica Fume, Metakaoline, RHA) Rules and Specifications",
+    "primary_sources": [
+      "IS 3812 (Part 1) : 2013 (Third Revision, May 2013)",
+      "IS 16714 : 2018 (April 2018)",
+      "IS 456 : 2000 (Fourth Revision, incl. Amend 2 Sept 2005 & Amend 3 Aug 2007)",
+      "IS 10262 : 2019 (Second Revision, January 2019)"
+    ]
+  },
+  "fly_ash_is_3812_part1_2013": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 3812 (Part 1)", "edition": "2013 (Third Revision)", "clause": "1.2, 3.2, 3.9, 4, 5.1, 6.1, 6.2, 7.1, 7.2, 14.2", "tables": ["Table 1", "Table 2"], "pdf_pages": [5, 6, 7, 8]},
+    "eligible_form": "Fly ash only (extracted from flue gases; bottom ash, pond ash, mound ash excluded from Part 1; grinding coarser fly ash to meet fineness is prohibited per Cl. 5.1).",
+    "classification": {
+      "siliceous_fly_ash": {"reactive_cao_percent_by_mass": "< 10"},
+      "calcareous_fly_ash": {"reactive_cao_percent_by_mass": ">= 10"}
+    },
+    "chemical_requirements_table_1": {
+      "sio2_plus_al2o3_plus_fe2o3_min_percent": {"siliceous": 70, "calcareous": 50},
+      "sio2_min_percent": {"siliceous": 35, "calcareous": 25},
+      "reactive_silica_min_percent_optional": {"siliceous": 20, "calcareous": 20},
+      "mgo_max_percent": 5.0,
+      "total_sulphur_as_so3_max_percent": 3.0,
+      "available_alkalis_as_na2o_eq_max_percent": 1.5,
+      "total_chlorides_max_percent": 0.05,
+      "loss_on_ignition_max_percent": 5.0,
+      "dry_moisture_content_max_percent_cl_6_2": 2.0
+    },
+    "physical_requirements_table_2": {
+      "blaine_fineness_min_m2_per_kg": 320,
+      "blaine_fineness_intergrinding_ppc_min_m2_per_kg": 250,
+      "retained_45um_wet_sieve_max_percent_optional": 34,
+      "lime_reactivity_min_n_per_mm2": 4.5,
+      "compressive_strength_28d_min_percent_of_plain_cement": 80,
+      "autoclave_soundness_max_expansion_percent": 0.8
+    },
+    "uniformity_and_retest": {
+      "uniformity_tolerance_percent": 15,
+      "retest_after_bulk_storage_months": 6,
+      "retest_after_bag_storage_months": 3
+    }
+  },
+  "ggbs_is_16714_2018": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 16714", "edition": "2018", "clause": "4, 5.1, 5.2, 5.3, 6", "tables": ["Table 1", "Table 2"], "pdf_pages": [3, 4, 5]},
+    "manufacturing_and_physical_basics": {
+      "max_surface_additives_percent": 1.0,
+      "max_moisture_content_percent": 1.0,
+      "min_glass_content_percent": 85
+    },
+    "chemical_requirements_table_1": {
+      "mno_max_percent": 5.5,
+      "mgo_max_percent": 17.0,
+      "sulphide_s_max_percent": 2.0,
+      "sulphate_so3_max_percent": 3.0,
+      "insoluble_residue_max_percent": 3.0,
+      "chloride_max_percent": 0.1,
+      "loss_on_ignition_max_percent": 3.0,
+      "modulus_1_min": {"formula": "(CaO + MgO + (1/3)*Al2O3) / (SiO2 + (2/3)*Al2O3)", "min": 1.0},
+      "modulus_2_min": {"formula": "(CaO + MgO + Al2O3) / SiO2", "min": 1.0},
+      "modulus_3_min_when_mno_gt_2_5_pct": {"formula": "(CaO + CaS + 0.5*MgO + Al2O3) / (SiO2 + MnO)", "min": 1.5}
+    },
+    "physical_requirements_table_2": {
+      "blaine_fineness_min_m2_per_kg": 320,
+      "slag_activity_index_50_50_blend_with_opc43": {
+        "7d_min_percent_of_control": 60,
+        "28d_min_percent_of_control": 75
+      }
+    }
+  },
+  "mix_proportioning_and_dosage_rules": {
+    "is_456_mineral_admixture_provisions": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 456", "edition": "2000 (amended by Amend No. 2 Sept 2005 & Amend No. 3 Aug 2007)", "clause": "5.2, Table 5 Note 1, 8.2.4.2, 8.2.5.4(b), 13.5.1, Annex J-3(b)", "pdf_pages": [16, 20, 26, 32, 33, 34, 40]},
+      "fly_ash_standard": "IS 3812 (Part 1) per Amendment No. 2 (replaced 'Grade 1 of IS 3812').",
+      "silica_fume_standard_and_range": {"standard": "IS 15388 (per Amendment No. 2)", "usual_proportion_percent_of_cement": [5, 10]},
+      "metakaoline_fineness_m2_per_kg": [700, 900],
+      "ggbs_standard_discrepancy": "IS 456:2000 Cl. 5.2.2 references IS 12089 (granulated slag), whereas IS 10262:2019 references IS 16714:2018 (ground granulated slag).",
+      "durability_credit_rule": "Fly ash and GGBS count toward minimum cement content and w/c ratio in Table 5 provided suitability is established and amounts do not exceed limits in IS 1489 (Part 1) and IS 455 respectively (Table 5 Note 1).",
+      "opc_450_cap_exclusion": "Fly ash and GGBS are excluded from the 450 kg/m^3 maximum cement limit (Cl. 8.2.4.2).",
+      "aar_mitigation_thresholds": {"fly_ash_min_percent": 20, "ggbs_min_percent": 50},
+      "minimum_moist_curing_days_with_scm": {"minimum": 10, "recommended": 14}
+    },
+    "is_10262_cementitious_increase_and_dosages": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "5.4.1, 6.2.6, 9.6.1, Table 9, Annex B-7, C-7, D-7, E-7.1, F-7", "pdf_pages": [7, 10, 11, 15, 22, 26, 29, 32, 35]},
+      "preliminary_cementitious_increase_rule": {
+        "ordinary_standard_cl_5_4_1": "Increase in cementitious materials content may be warranted (particularly if fly ash >= 20%); may increase by 10% for preliminary trial, then recalculate w/cm = W / M_cm_increased.",
+        "mass_concrete_cl_9_6_1": "Warranted particularly if fly ash >= 20% and GGBS >= 30%; 10% suggested for preliminary trial (note Annex F-7 uses +15%).",
+        "high_strength_annex_d_7": "Annex D-7 applies +10% cementitious increase when adding 15% fly ash + 5% silica fume."
+      },
+      "high_strength_recommended_dosages_table_9": {
+        "units": "Percent by mass of total cementitious materials",
+        "fly_ash": [15, 30],
+        "ggbs": [25, 50],
+        "metakaoline": [5, 15],
+        "silica_fume": [5, 10]
+      },
+      "scc_mineral_admixture_ranges": {
+        "is_456_annex_j_3_b_percent": [25, 50],
+        "is_10262_annex_e_7_1_fly_ash_percent": [25, 50]
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "description": "Initial Material Library for MixDesign Pro",
+    "provenance_policy": "Physical properties (SG, absorption) are sourced from IS 10262:2019 Annexes A-F where noted; unit prices (INR/kg) and embodied carbon factors (kgCO2e/kg) are illustrative industry estimates and MUST be updated with project-specific supplier quotes and EPD/ICE data."
+  },
+  "materials": [
+    {
+      "id": "cem_opc_43",
+      "category": "Cement",
+      "name": "OPC 43 Grade (IS 269)",
+      "subtype": "OPC 43",
+      "specific_gravity": 3.15,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 7.6,
+      "carbon_factor_kgco2e_per_kg": 0.86,
+      "data_provenance": "Hybrid: SG 3.15 sourced from IS 10262:2019 Annex B-2(b); price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "cem_opc_53",
+      "category": "Cement",
+      "name": "OPC 53 Grade (IS 269)",
+      "subtype": "OPC 53",
+      "specific_gravity": 3.15,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 8.0,
+      "carbon_factor_kgco2e_per_kg": 0.90,
+      "data_provenance": "Hybrid: SG 3.15 sourced from IS 10262:2019 Annex D-2(b); price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "cem_opc_33",
+      "category": "Cement",
+      "name": "OPC 33 Grade (IS 269)",
+      "subtype": "OPC 33",
+      "specific_gravity": 3.15,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 7.2,
+      "carbon_factor_kgco2e_per_kg": 0.82,
+      "data_provenance": "Illustrative estimate (standard OPC SG 3.15)."
+    },
+    {
+      "id": "cem_ppc_fa",
+      "category": "Cement",
+      "name": "PPC Fly Ash Based (IS 1489 Part 1)",
+      "subtype": "PPC",
+      "specific_gravity": 2.88,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 7.1,
+      "carbon_factor_kgco2e_per_kg": 0.64,
+      "data_provenance": "Hybrid: SG 2.88 sourced from IS 10262:2019 Annex A-2(b); price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "cem_psc",
+      "category": "Cement",
+      "name": "Portland Slag Cement (IS 455)",
+      "subtype": "PSC",
+      "specific_gravity": 2.95,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 7.0,
+      "carbon_factor_kgco2e_per_kg": 0.52,
+      "data_provenance": "Illustrative estimate."
+    },
+    {
+      "id": "fa_natural_z2",
+      "category": "Fine Aggregate",
+      "name": "Natural River Sand (Zone II, IS 383)",
+      "subtype": "Zone II",
+      "specific_gravity": 2.65,
+      "water_absorption_pct": 1.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 1.4,
+      "carbon_factor_kgco2e_per_kg": 0.005,
+      "data_provenance": "Hybrid: SG 2.65 and absorption 1.0% sourced from IS 10262:2019 Annex A-2; price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "fa_msand_z2",
+      "category": "Fine Aggregate",
+      "name": "Crushed Stone / M-Sand (Zone II, IS 383)",
+      "subtype": "Zone II",
+      "specific_gravity": 2.68,
+      "water_absorption_pct": 1.5,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 1.1,
+      "carbon_factor_kgco2e_per_kg": 0.012,
+      "data_provenance": "Illustrative estimate."
+    },
+    {
+      "id": "ca_crushed_20",
+      "category": "Coarse Aggregate",
+      "name": "Crushed Angular Aggregate 20 mm (IS 383)",
+      "subtype": "Angular",
+      "specific_gravity": 2.74,
+      "water_absorption_pct": 0.5,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 1.15,
+      "carbon_factor_kgco2e_per_kg": 0.008,
+      "data_provenance": "Hybrid: SG 2.74 and absorption 0.5% sourced from IS 10262:2019 Annex A-2; price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "ca_rounded_150",
+      "category": "Coarse Aggregate",
+      "name": "Rounded Gravel Aggregate (Mass Concrete)",
+      "subtype": "Rounded gravel",
+      "specific_gravity": 2.74,
+      "water_absorption_pct": 0.5,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 1.0,
+      "carbon_factor_kgco2e_per_kg": 0.004,
+      "data_provenance": "Hybrid: SG 2.74 and absorption 0.5% sourced from IS 10262:2019 Annex F-2; price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "scm_fly_ash",
+      "category": "Fly Ash",
+      "name": "Siliceous Fly Ash (IS 3812 Part 1)",
+      "subtype": "Siliceous",
+      "specific_gravity": 2.20,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 2.2,
+      "carbon_factor_kgco2e_per_kg": 0.02,
+      "data_provenance": "Hybrid: SG 2.20 sourced from IS 10262:2019 Annex B-2(d); price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "scm_ggbs",
+      "category": "GGBS",
+      "name": "Ground Granulated Blast Furnace Slag (IS 16714)",
+      "subtype": "GGBS",
+      "specific_gravity": 3.00,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 3.8,
+      "carbon_factor_kgco2e_per_kg": 0.07,
+      "data_provenance": "Hybrid: SG 3.00 sourced from IS 10262:2019 Annex C-2(d); price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "adm_sp_snf",
+      "category": "Chemical Admixture",
+      "name": "Normal Superplasticizer SNFC (IS 9103)",
+      "subtype": "Superplasticizer - Normal",
+      "specific_gravity": 1.145,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 85.0,
+      "carbon_factor_kgco2e_per_kg": 1.10,
+      "data_provenance": "Hybrid: SG 1.145 sourced from IS 10262:2019 Annex A-2(d); price and carbon factor are illustrative estimates."
+    },
+    {
+      "id": "adm_sp_pce",
+      "category": "Chemical Admixture",
+      "name": "PCE High-Range Water Reducer (IS 9103)",
+      "subtype": "Superplasticizer - PCE",
+      "specific_gravity": 1.08,
+      "water_absorption_pct": 0.0,
+      "moisture_content_pct": 0.0,
+      "unit_price_inr_per_kg": 140.0,
+      "carbon_factor_kgco2e_per_kg": 1.50,
+      "data_provenance": "Hybrid: SG 1.08 sourced from IS 10262:2019 Annex D-2(c); price and carbon factor are illustrative estimates."
+    }
+  ]
+}

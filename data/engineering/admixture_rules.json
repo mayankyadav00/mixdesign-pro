@@ -1,0 +1,155 @@
+{
+  "metadata": {
+    "domain": "Chemical Admixture Specifications, Dosage Limits, Water Reduction, and Uniformity Rules",
+    "primary_sources": [
+      "IS 9103 : 1999 (First Revision, Reaffirmed 2004, incl. Amend 1 Jan 2003 & Amend 2 Aug 2007)",
+      "IS 456 : 2000 (Fourth Revision, Tenth Reprint April 2007)",
+      "IS 10262 : 2019 (Second Revision, January 2019)"
+    ]
+  },
+  "admixture_categories_is_9103": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {"document": "IS 9103", "edition": "1999 (First Revision)", "clause": "1.2, 3.2 to 3.7", "pdf_page": 6},
+    "types": [
+      "Accelerating admixture",
+      "Retarding admixture",
+      "Water-reducing admixture (plasticizer / workability aid)",
+      "Air-entraining admixture",
+      "Superplasticizing admixture (Normal)",
+      "Retarding superplasticizing admixture"
+    ]
+  },
+  "dosage_and_water_reduction_rules": {
+    "mandatory_dosage_caps_is_456": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "10.3.3", "pdf_page": 38},
+      "max_percent_by_weight_of_cementitious_materials": {
+        "retarders": 0.5,
+        "plasticisers": 1.0,
+        "superplasticisers": 2.0
+      },
+      "override_condition": "Higher dosages permissible only if agreed between manufacturer and constructor based on performance test."
+    },
+    "typical_dosage_and_water_reduction_is_10262": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "5.3, 6.1.4, 6.2.4, 8.3(c), 9.4, Annex G-3", "pdf_pages": [7, 9, 10, 14, 15, 37, 38]},
+      "plasticisers": {
+        "constituents": ["Lignosulphonates", "Selected carbohydrates"],
+        "typical_dosage_percent_of_cementitious": {"min": 0.3, "max": 0.5},
+        "water_reduction_percent_cl_5_3_and_9_4": {"min": 5, "max": 10},
+        "water_reduction_percent_annex_g3": {"min": 8, "max": 12}
+      },
+      "superplasticisers_hrwra": {
+        "families": [
+          {"code": "SMFC", "name": "Sulfonated melamine-formaldehyde condensate"},
+          {"code": "SNFC", "name": "Sulfonated naphthalene-formaldehyde condensate"},
+          {"code": "PCE", "name": "Polyether-polycarboxylates (Polycarboxylate ether)"}
+        ],
+        "typical_dosage_percent_of_cementitious": {"min": 0.5, "max": 1.5},
+        "water_reduction_percent_cl_5_3": {"min": 20, "max": 30, "note": "20 to 30 percent and above"},
+        "water_reduction_percent_annex_g3": {"min": 15, "max": 30, "note": "15 to 30 percent and more"},
+        "pce_water_reduction_percent": {"min": 30, "note": "30 percent and above at lower dosages; preferred for HSC (M65+) and SCC"}
+      },
+      "viscosity_modifying_admixture_vma": {
+        "application": "Self compacting concrete (SCC) to improve cohesiveness/segregation resistance and reduce mix sensitivity (Cl. 8.1e, 8.3c, Annex E-10 uses 0.2% by weight of cementitious materials)."
+      }
+    },
+    "water_and_volume_accounting": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "5.1.1 Note, 5.7, 6.2.4 Note", "pdf_pages": [5, 8, 10]},
+      "absolute_volume_formula": "V_admix = (M_admix / G_admix) / 1000",
+      "mass_formula": "M_admix = (dosage_percent / 100) * M_cementitious",
+      "liquid_admixture_water_rule": "When w/c is on the upper limits of durability clause, water content contributed by liquid admixtures shall also be considered in calculations (Cl. 5.1.1 Note, 6.2.4 Note)."
+    }
+  },
+  "physical_performance_requirements_is_9103": {
+    "table_1a_standard_mix": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 9103", "edition": "1999 (amended by Amend No. 1 Jan 2003)", "clause": "4", "table": "Table 1A", "pdf_pages": [7, 21]},
+      "requirements_by_type": {
+        "accelerating": {
+          "water_content_max_pct_control": null,
+          "setting_time_deviation_hr": {"initial_max": -3, "initial_min": -1, "final_max": -2, "final_min": -1},
+          "min_compressive_strength_pct_control": {"3d": 125, "7d": 100, "28d": 100, "6m": 90, "1y": 90},
+          "min_flexural_strength_pct_control": {"3d": 110, "7d": 100, "28d": 90},
+          "max_length_change_increase_pct": 0.010,
+          "max_bleeding_increase_pct": 5
+        },
+        "retarding": {
+          "water_content_max_pct_control": null,
+          "setting_time_deviation_hr": {"initial_max": 3, "initial_min": 1, "final_max": 3, "final_min": 1},
+          "min_compressive_strength_pct_control": {"3d": 90, "7d": 90, "28d": 90, "6m": 90, "1y": 90},
+          "min_flexural_strength_pct_control": {"3d": 90, "7d": 90, "28d": 90},
+          "max_length_change_increase_pct": 0.010,
+          "max_bleeding_increase_pct": 5
+        },
+        "water_reducing": {
+          "water_content_max_pct_control": 95,
+          "setting_time_deviation_hr": {"initial": "+/- 1", "final": "+/- 1"},
+          "min_compressive_strength_pct_control": {"3d": 110, "7d": 110, "28d": 110, "6m": 100, "1y": 100},
+          "min_flexural_strength_pct_control": {"3d": 100, "7d": 100, "28d": 100},
+          "max_length_change_increase_pct": 0.010,
+          "max_bleeding_increase_pct": 5
+        },
+        "air_entraining": {
+          "test_entrained_air_range_pct": [3.5, 7.0],
+          "min_compressive_strength_pct_control": {"3d": 90, "7d": 90, "28d": 90, "6m": 90, "1y": 90},
+          "min_flexural_strength_pct_control": {"3d": 90, "7d": 90, "28d": 90},
+          "max_length_change_increase_pct": 0.010,
+          "max_bleeding_increase_pct": 5,
+          "freeze_thaw_min_relative_durability_factor": 80
+        },
+        "superplasticizing_normal": {
+          "water_content_max_pct_control": 80,
+          "slump_max_mm_below_control": 15,
+          "setting_time_deviation_hr_amend_1": {"initial_max": "+/- 1.5", "final_max": "+/- 1.5"},
+          "min_compressive_strength_pct_control": {"1d": 140, "3d": 125, "7d": 125, "28d": 115, "6m": 100, "1y": 100},
+          "min_flexural_strength_pct_control": {"3d": 110, "7d": 100, "28d": 100},
+          "max_length_change_increase_pct": 0.010,
+          "max_bleeding_increase_pct": 5,
+          "max_air_content_over_control_pct": 1.5,
+          "amendment_note": "Amend No. 1 (Jan 2003, PDF page 21) updated Initial Max to +/-1.5, removed Initial Min +1.5, removed Final Min, and deleted row (viii) Loss of workability from Table 1A."
+        },
+        "superplasticizing_retarding": {
+          "water_content_max_pct_control": 80,
+          "slump_max_mm_below_control": 15,
+          "setting_time_deviation_hr_amend_1": {"initial_max": 4, "initial_min": 1, "final_max": 3, "final_min": null},
+          "min_compressive_strength_pct_control": {"3d": 125, "7d": 125, "28d": 115, "6m": 100, "1y": 100},
+          "min_flexural_strength_pct_control": {"3d": 110, "7d": 100, "28d": 100},
+          "max_length_change_increase_pct": 0.010,
+          "max_bleeding_increase_pct": 5,
+          "max_air_content_over_control_pct": 1.5
+        }
+      }
+    },
+    "table_1b_high_workability_mix": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 9103", "edition": "1999", "clause": "4", "table": "Table 1B", "pdf_page": 8},
+      "flow_range_mm": [510, 620],
+      "workability_retention": {
+        "normal_sp": "At 45 min, slump >= control mix concrete at 15 min",
+        "retarding_sp": "At 2 h, slump >= control mix concrete at 15 min"
+      },
+      "min_compressive_strength_pct_control": {"7d": 90, "28d": 90, "6m": 90, "1y": 90}
+    }
+  },
+  "uniformity_and_site_acceptance": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {
+      "document": "IS 9103",
+      "edition": "1999 (amended by Amend No. 1 Jan 2003 & Amend No. 2 Aug 2007)",
+      "clause": "1.3, 9",
+      "table": "Table 2",
+      "pdf_pages": [6, 10, 21, 22],
+      "cross_reference": "IS 456:2000 Cl. 5.5.4, 5.5.5, 5.5.6 (PDF page 28)"
+    },
+    "uniformity_table_2_with_amendments": {
+      "dry_material_content_amend_2": "0.95*T <= DMC < 1.05*T (T = stated % by mass)",
+      "ash_content_amend_2": "0.95*T <= AC < 1.05*T (exempt if accelerating admixture has >1% chloride)",
+      "relative_density": "Within +/- 0.02 of manufacturer stated value (must be checked per drum per IS 456 Cl. 5.5.4)",
+      "chloride_ion_content": "Within +/- 10% of stated value or +/- 0.2%, whichever is greater (must be tested per batch per IS 456 Cl. 5.5.5; superplasticizers expected chloride-free per IS 9103 Cl. 1.3)",
+      "ph_amend_2": "6, Min (Amend No. 2 Aug 2007 replaced '7-8' and Amend No. 1 'Within +/- 1')"
+    },
+    "compatibility_checks": "IS 456 Cl. 5.5.6 requires interaction/compatibility testing when >=2 admixtures are used; IS 10262 Annex G-5 recommends trial mixes or Marsh cone test for cement-admixture compatibility."
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "metadata": {
+    "domain": "Strength Parameters and Water-Cement / Water-Cementitious Ratio Selection",
+    "primary_sources": [
+      "IS 10262 : 2019 (Second Revision, January 2019)",
+      "IS 456 : 2000 (Fourth Revision, Tenth Reprint April 2007 incl. Amend 1 & 2, plus Amend 3 August 2007)"
+    ],
+    "notes": "Every entry includes source document, edition, clause/table/figure, PDF page number, and rule classification (mandatory_code_requirement | code_guideline | empirical_graph_digitized | engineering_assumption)."
+  },
+  "concrete_grades": {
+    "rule_type": "mandatory_code_requirement",
+    "source": {
+      "document": "IS 456",
+      "edition": "2000 (Fourth Revision, Tenth Reprint April 2007)",
+      "clause": "6.1, 6.1.1, 6.1.3 (as modified by Amendment No. 3, Aug 2007)",
+      "table": "Table 2",
+      "pdf_page": 29,
+      "amendment_pdf_page": 18
+    },
+    "characteristic_strength_definition": "Strength of 150 mm cube at 28 days below which not more than 5 percent of the test results are expected to fall (IS 456:2000 Cl. 6.1.1, 36.1; PDF pages 28, 80).",
+    "units": "N/mm^2",
+    "groups": {
+      "ordinary_concrete": [
+        {"grade": "M10", "f_ck": 10},
+        {"grade": "M15", "f_ck": 15},
+        {"grade": "M20", "f_ck": 20}
+      ],
+      "standard_concrete": [
+        {"grade": "M25", "f_ck": 25},
+        {"grade": "M30", "f_ck": 30},
+        {"grade": "M35", "f_ck": 35},
+        {"grade": "M40", "f_ck": 40},
+        {"grade": "M45", "f_ck": 45},
+        {"grade": "M50", "f_ck": 50},
+        {"grade": "M55", "f_ck": 55}
+      ],
+      "high_strength_concrete": [
+        {"grade": "M60", "f_ck": 60, "note": "Classified as High Strength in IS 456 Table 2; IS 10262:2019 Section 3 covers M65 and above, while Table 1 & Table 2 of IS 10262:2019 group M60 with M30-M55."},
+        {"grade": "M65", "f_ck": 65},
+        {"grade": "M70", "f_ck": 70},
+        {"grade": "M75", "f_ck": 75},
+        {"grade": "M80", "f_ck": 80}
+      ]
+    },
+    "applicability_limits": {
+      "is_456_structural_parameters_limit": "Above M55, structural design parameters in IS 456:2000 may not be applicable; obtain from specialized literature and experimental results (Table 2 Note 2, PDF page 29).",
+      "is_10262_mix_proportioning_scope": "IS 10262:2019 covers ordinary/standard grades (Section 2) and high strength concrete M65 and above up to target strength of 100 N/mm^2 (Foreword item b, Section 3 Cl. 6, Table 8; PDF pages 2, 9, 11)."
+    }
+  },
+  "target_mean_strength": {
+    "rule_type": "code_guideline",
+    "source": {
+      "document": "IS 10262",
+      "edition": "2019 (Second Revision)",
+      "clause": "4.2, 6.2.1",
+      "pdf_page": 4,
+      "cross_reference": "IS 456:2000 Cl. 9.2.2 (PDF page 35) specifies only f'_ck = f_ck + 1.65 * S without X."
+    },
+    "equation": "f'_ck = max(f_ck + 1.65 * S, f_ck + X)",
+    "variables": {
+      "f'_ck": {"description": "Target mean compressive strength at 28 days", "units": "N/mm^2"},
+      "f_ck": {"description": "Characteristic compressive strength at 28 days", "units": "N/mm^2"},
+      "S": {"description": "Standard deviation of compressive strength", "units": "N/mm^2"},
+      "X": {"description": "Minimum margin factor based on concrete grade (Table 1)", "units": "N/mm^2"}
+    },
+    "x_factor_table": {
+      "source": {
+        "document": "IS 10262",
+        "edition": "2019",
+        "clause": "4.2",
+        "table": "Table 1",
+        "pdf_page": 5
+      },
+      "values_n_per_mm2": {
+        "M10": 5.0,
+        "M15": 5.0,
+        "M20": 5.5,
+        "M25": 5.5,
+        "M30": 6.5,
+        "M35": 6.5,
+        "M40": 6.5,
+        "M45": 6.5,
+        "M50": 6.5,
+        "M55": 6.5,
+        "M60": 6.5,
+        "M65_and_above": 8.0
+      }
+    },
+    "mass_concrete_wet_sieving_adjustment": {
+      "rule_type": "code_guideline",
+      "source": {
+        "document": "IS 10262",
+        "edition": "2019",
+        "clause": "9.2, 9.5",
+        "pdf_page": 14
+      },
+      "multipliers": {
+        "msa_80_mm": 1.20,
+        "msa_150_mm": 1.25
+      },
+      "critical_condition": "Increase of 20% (80 mm MSA) or 25% (150 mm MSA) accounts for higher strength after wet sieving through 40 mm sieve for 150 mm cube testing. It applies ONLY to cube test target strength and MUST NOT be used for selecting the water-cement ratio (Cl. 9.2, 9.5, Annex F-3; PDF pages 14, 15, 35)."
+    }
+  },
+  "standard_deviation": {
+    "assumed_standard_deviation": {
+      "rule_type": "code_guideline",
+      "source": {
+        "document": "IS 10262",
+        "edition": "2019",
+        "clause": "4.2.1.3",
+        "table": "Table 2",
+        "pdf_page": 5,
+        "cross_reference": "IS 456:2000 Table 8 (PDF page 36) lists identical values for M10-M50."
+      },
+      "units": "N/mm^2",
+      "good_site_control": {
+        "M10": 3.5,
+        "M15": 3.5,
+        "M20": 4.0,
+        "M25": 4.0,
+        "M30": 5.0,
+        "M35": 5.0,
+        "M40": 5.0,
+        "M45": 5.0,
+        "M50": 5.0,
+        "M55": 5.0,
+        "M60": 5.0,
+        "M65": 6.0,
+        "M70": 6.0,
+        "M75": 6.0,
+        "M80": 6.0
+      },
+      "fair_site_control_increment": 1.0,
+      "notes": [
+        "Note 1 (PDF page 5): Good control requires proper storage of cement, weigh batching of all materials, controlled addition of water, regular checking of all materials, aggregate grading and moisture content, and regular checking of workability and strength. Deviations require designation as 'fair' and +1.0 N/mm^2 increase.",
+        "Note 2 (PDF page 5): For grades M65 and above, standard deviation may also be established by actual trials based on assumed proportions before finalizing the mix."
+      ]
+    },
+    "sample_based_calculation": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {
+        "document": "IS 10262",
+        "edition": "2019",
+        "clause": "4.2.1.1, 4.2.1.2",
+        "pdf_page": 4,
+        "cross_reference": "IS 456:2000 Cl. 9.2.4.1 (PDF page 35)"
+      },
+      "single_group_formula": "S = sqrt(sum((X_i - X_bar)^2) / (n - 1))",
+      "single_group_min_samples": 30,
+      "two_group_pooled_formula": "S = sqrt(((n1 - 1) * s1^2 + (n2 - 1) * s2^2) / (n1 + n2 - 2))",
+      "two_group_conditions": "n1 >= 10, n2 >= 10, and n1 + n2 >= 30 (IS 10262:2019 Cl. 4.2.1.2.2)",
+      "update_frequency": "Calculated separately per grade; updated periodically, after every mix change, and checked monthly subject to minimum 30 test results (Cl. 4.2.1.1c)."
+    }
+  },
+  "water_cement_ratio_selection": {
+    "ordinary_standard_and_mass_concrete_curves": {
+      "rule_type": "empirical_graph_digitized",
+      "source": {
+        "document": "IS 10262",
+        "edition": "2019",
+        "clause": "5.1, 9.5",
+        "figure": "Fig. 1",
+        "pdf_page": 6
+      },
+      "applicability": "Preliminary free water-cement ratio (by mass) in absence of project-specific strength vs w/c curve; final w/c must be established by trial mixes (Cl. 5.1, 5.8). Valid w/c range in Fig. 1 is 0.25 to 0.65.",
+      "curve_mapping": {
+        "curve_1": {
+          "expected_28d_cement_strength_mpa": "33 and < 43",
+          "default_cement_types": ["OPC 33 (IS 269)"]
+        },
+        "curve_2": {
+          "expected_28d_cement_strength_mpa": "43 and < 53",
+          "default_cement_types": ["OPC 43 (IS 269)", "PPC (IS 1489) if actual 28d strength unknown", "PSC (IS 455) if actual 28d strength unknown"]
+        },
+        "curve_3": {
+          "expected_28d_cement_strength_mpa": ">= 53",
+          "default_cement_types": ["OPC 53 (IS 269)"]
+        }
+      },
+      "digitization_methodology": "Extracted directly from the 1959x1812 px embedded raster image (PDF Object 92, CCITTFaxDecode) on page 6 of IS 10262:2019. Affine pixel-to-coordinate mapping was calibrated against all 9 horizontal and 9 vertical gridlines, and median ink centerline was traced at 0.01 w/c increments excluding horizontal gridlines and text labels. Linear interpolation between tabulated 0.05 or 0.01 points is monotonic. Cross-check against BIS Annexes A-C (f'ck=48.25 -> 0.352 computed vs 0.36 visually read by BIS), Annex E (f'ck=38.25 -> 0.426 computed vs 0.43 visually read), and Annex F (f'ck=20.77 -> 0.618 computed vs 0.61 visually read) confirms +/-0.01 graphical reading tolerance.",
+      "digitized_points_0_05_grid": [
+        {"w_c": 0.25, "curve_1_mpa": 59.77, "curve_2_mpa": 65.36, "curve_3_mpa": 73.81},
+        {"w_c": 0.30, "curve_1_mpa": 50.73, "curve_2_mpa": 56.46, "curve_3_mpa": 65.06},
+        {"w_c": 0.35, "curve_1_mpa": 42.91, "curve_2_mpa": 48.54, "curve_3_mpa": 56.39},
+        {"w_c": 0.40, "curve_1_mpa": 36.11, "curve_2_mpa": 41.68, "curve_3_mpa": 49.24},
+        {"w_c": 0.45, "curve_1_mpa": 30.11, "curve_2_mpa": 35.58, "curve_3_mpa": 42.80},
+        {"w_c": 0.50, "curve_1_mpa": 25.10, "curve_2_mpa": 30.13, "curve_3_mpa": 37.55},
+        {"w_c": 0.55, "curve_1_mpa": 20.97, "curve_2_mpa": 25.81, "curve_3_mpa": 32.72},
+        {"w_c": 0.60, "curve_1_mpa": 17.58, "curve_2_mpa": 22.04, "curve_3_mpa": 28.40},
+        {"w_c": 0.65, "curve_1_mpa": 14.62, "curve_2_mpa": 18.89, "curve_3_mpa": 24.76}
+      ],
+      "digitized_points_0_01_grid": [
+        {"w_c": 0.25, "curve_1_mpa": 59.77, "curve_2_mpa": 65.36, "curve_3_mpa": 73.81},
+        {"w_c": 0.26, "curve_1_mpa": 58.05, "curve_2_mpa": 63.73, "curve_3_mpa": 72.38},
+        {"w_c": 0.27, "curve_1_mpa": 56.07, "curve_2_mpa": 61.81, "curve_3_mpa": 70.41},
+        {"w_c": 0.28, "curve_1_mpa": 54.26, "curve_2_mpa": 60.15, "curve_3_mpa": 68.59},
+        {"w_c": 0.29, "curve_1_mpa": 52.34, "curve_2_mpa": 58.12, "curve_3_mpa": 66.72},
+        {"w_c": 0.30, "curve_1_mpa": 50.73, "curve_2_mpa": 56.46, "curve_3_mpa": 65.06},
+        {"w_c": 0.31, "curve_1_mpa": 48.83, "curve_2_mpa": 54.54, "curve_3_mpa": 63.01},
+        {"w_c": 0.32, "curve_1_mpa": 47.25, "curve_2_mpa": 52.88, "curve_3_mpa": 61.24},
+        {"w_c": 0.33, "curve_1_mpa": 45.72, "curve_2_mpa": 51.34, "curve_3_mpa": 59.53},
+        {"w_c": 0.34, "curve_1_mpa": 44.24, "curve_2_mpa": 49.86, "curve_3_mpa": 57.84},
+        {"w_c": 0.35, "curve_1_mpa": 42.91, "curve_2_mpa": 48.54, "curve_3_mpa": 56.39},
+        {"w_c": 0.36, "curve_1_mpa": 41.35, "curve_2_mpa": 46.98, "curve_3_mpa": 54.70},
+        {"w_c": 0.37, "curve_1_mpa": 39.85, "curve_2_mpa": 45.63, "curve_3_mpa": 53.22},
+        {"w_c": 0.38, "curve_1_mpa": 38.55, "curve_2_mpa": 44.23, "curve_3_mpa": 51.76},
+        {"w_c": 0.39, "curve_1_mpa": 37.28, "curve_2_mpa": 42.88, "curve_3_mpa": 50.49},
+        {"w_c": 0.40, "curve_1_mpa": 36.11, "curve_2_mpa": 41.68, "curve_3_mpa": 49.24},
+        {"w_c": 0.41, "curve_1_mpa": 34.73, "curve_2_mpa": 40.25, "curve_3_mpa": 47.66},
+        {"w_c": 0.42, "curve_1_mpa": 33.49, "curve_2_mpa": 38.93, "curve_3_mpa": 46.33},
+        {"w_c": 0.43, "curve_1_mpa": 32.34, "curve_2_mpa": 37.74, "curve_3_mpa": 45.09},
+        {"w_c": 0.44, "curve_1_mpa": 31.18, "curve_2_mpa": 36.52, "curve_3_mpa": 43.87},
+        {"w_c": 0.45, "curve_1_mpa": 30.11, "curve_2_mpa": 35.58, "curve_3_mpa": 42.80},
+        {"w_c": 0.46, "curve_1_mpa": 28.97, "curve_2_mpa": 34.23, "curve_3_mpa": 41.58},
+        {"w_c": 0.47, "curve_1_mpa": 27.93, "curve_2_mpa": 33.14, "curve_3_mpa": 40.80},
+        {"w_c": 0.48, "curve_1_mpa": 26.89, "curve_2_mpa": 32.05, "curve_3_mpa": 39.47},
+        {"w_c": 0.49, "curve_1_mpa": 25.96, "curve_2_mpa": 31.06, "curve_3_mpa": 38.49},
+        {"w_c": 0.50, "curve_1_mpa": 25.10, "curve_2_mpa": 30.13, "curve_3_mpa": 37.55},
+        {"w_c": 0.51, "curve_1_mpa": 24.14, "curve_2_mpa": 29.16, "curve_3_mpa": 36.46},
+        {"w_c": 0.52, "curve_1_mpa": 23.25, "curve_2_mpa": 28.31, "curve_3_mpa": 35.47},
+        {"w_c": 0.53, "curve_1_mpa": 22.42, "curve_2_mpa": 27.40, "curve_3_mpa": 34.51},
+        {"w_c": 0.54, "curve_1_mpa": 21.64, "curve_2_mpa": 26.54, "curve_3_mpa": 33.55},
+        {"w_c": 0.55, "curve_1_mpa": 20.97, "curve_2_mpa": 25.81, "curve_3_mpa": 32.72},
+        {"w_c": 0.56, "curve_1_mpa": 20.19, "curve_2_mpa": 24.93, "curve_3_mpa": 31.73},
+        {"w_c": 0.57, "curve_1_mpa": 19.46, "curve_2_mpa": 24.15, "curve_3_mpa": 30.80},
+        {"w_c": 0.58, "curve_1_mpa": 18.78, "curve_2_mpa": 23.42, "curve_3_mpa": 30.07},
+        {"w_c": 0.59, "curve_1_mpa": 18.16, "curve_2_mpa": 22.69, "curve_3_mpa": 29.13},
+        {"w_c": 0.60, "curve_1_mpa": 17.58, "curve_2_mpa": 22.04, "curve_3_mpa": 28.40},
+        {"w_c": 0.61, "curve_1_mpa": 16.86, "curve_2_mpa": 21.29, "curve_3_mpa": 27.52},
+        {"w_c": 0.62, "curve_1_mpa": 16.26, "curve_2_mpa": 20.61, "curve_3_mpa": 26.74},
+        {"w_c": 0.63, "curve_1_mpa": 15.66, "curve_2_mpa": 20.14, "curve_3_mpa": 26.06},
+        {"w_c": 0.64, "curve_1_mpa": 15.08, "curve_2_mpa": 19.39, "curve_3_mpa": 25.34},
+        {"w_c": 0.65, "curve_1_mpa": 14.62, "curve_2_mpa": 18.89, "curve_3_mpa": 24.76}
+      ]
+    },
+    "high_strength_concrete_w_cm_table": {
+      "rule_type": "code_guideline",
+      "source": {
+        "document": "IS 10262",
+        "edition": "2019",
+        "clause": "6.2.5",
+        "table": "Table 8",
+        "pdf_page": 11
+      },
+      "conditions": "For high strength concrete made with silica fume and HRWRA using cement of 28-day strength >= 53 MPa. For cement of other strength values, suitable adjustments may be made by reducing w/cm (Table 8 Note). If fly ash or GGBS is also used, increase cementitious content suitably and recalculate w/cm.",
+      "table_values": [
+        {"target_strength_mpa": 70, "w_cm_10mm": 0.36, "w_cm_12_5mm": 0.35, "w_cm_20mm": 0.33},
+        {"target_strength_mpa": 75, "w_cm_10mm": 0.34, "w_cm_12_5mm": 0.33, "w_cm_20mm": 0.31},
+        {"target_strength_mpa": 80, "w_cm_10mm": 0.32, "w_cm_12_5mm": 0.31, "w_cm_20mm": 0.29},
+        {"target_strength_mpa": 85, "w_cm_10mm": 0.30, "w_cm_12_5mm": 0.29, "w_cm_20mm": 0.27},
+        {"target_strength_mpa": 90, "w_cm_10mm": 0.28, "w_cm_12_5mm": 0.27, "w_cm_20mm": 0.26},
+        {"target_strength_mpa": 100, "w_cm_10mm": 0.26, "w_cm_12_5mm": 0.25, "w_cm_20mm": 0.24}
+      ],
+      "interpolation_note": "IS 10262:2019 Annex D-5 selects w/cm = 0.29 directly from the target=80 MPa row for target=79.9 MPa and 20 mm MSA without interpolating between 75 and 80 MPa. Linear interpolation between rows may be used as a documented engineering option."
+    },
+    "governing_selection_rule": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {
+        "document": "IS 10262",
+        "edition": "2019",
+        "clause": "5.1.1, 5.1.2",
+        "pdf_page": 5
+      },
+      "rule": "Adopted free w/c (or w/cm) = min(w_c_for_strength, max_w_c_for_durability_IS_456)."
+    }
+  },
+  "derived_mechanical_properties": {
+    "flexural_strength": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "6.2.2", "pdf_page": 29},
+      "equation": "f_cr = 0.7 * sqrt(f_ck)",
+      "units": "N/mm^2"
+    },
+    "modulus_of_elasticity": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "6.2.3.1", "pdf_page": 29},
+      "equation": "E_c = 5000 * sqrt(f_ck)",
+      "uncertainty": "+/- 20 percent",
+      "units": "N/mm^2"
+    },
+    "shrinkage_strain_default": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "6.2.4.1", "pdf_page": 29},
+      "value": 0.0003,
+      "units": "dimensionless"
+    },
+    "creep_coefficient": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "6.2.5.1", "pdf_page": 29},
+      "values": {"7_days": 2.2, "28_days": 1.6, "1_year": 1.1},
+      "applicability": "Stress in concrete <= (1/3) * f_ck (Cl. 6.2.5)."
+    }
+  },
+  "compliance_and_acceptance_criteria": {
+    "sample_validity": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {"document": "IS 456", "edition": "2000", "clause": "15.3, 15.4", "pdf_page": 42},
+      "specimens_per_sample": 3,
+      "individual_variation_limit_percent": 15
+    },
+    "compressive_strength_compliance": {
+      "rule_type": "mandatory_code_requirement",
+      "source": {
+        "document": "IS 456",
+        "edition": "2000 (amended by Amend No. 1 June 2001 and Amend No. 3 August 2007)",
+        "clause": "16.1, 16.3",
+        "table": "Table 11",
+        "pdf_page": 43,
+        "amendment_pdf_pages": [11, 19]
+      },
+      "criteria": {
+        "M15": {
+          "mean_of_4_non_overlapping_consecutive": ">= max(f_ck + round_to_nearest_0_5(0.825 * S), f_ck + 3.0)",
+          "individual_test_result": ">= f_ck - 3.0"
+        },
+        "M20_and_above": {
+          "mean_of_4_non_overlapping_consecutive": ">= max(f_ck + round_to_nearest_0_5(0.825 * S), f_ck + 3.0)",
+          "individual_test_result": ">= f_ck - 3.0",
+          "amendment_note": "Tenth Reprint Table 11 (PDF page 43) prints f_ck + 4 and f_ck - 4, which were superseded by Amendment No. 3 (Aug 2007, PDF page 19) to f_ck + 3 and f_ck - 3."
+        }
+      }
+    },
+    "trial_batch_requirements": {
+      "rule_type": "code_guideline",
+      "source": {"document": "IS 10262", "edition": "2019", "clause": "5.8, 6.2.9, 9.11", "pdf_page": 8},
+      "protocol": "Trial Mix 1 checks workability; Trial Mix 2 adjusts water/admixture while keeping selected w/c constant; Trial Mixes 3 and 4 keep Trial Mix 2 water constant and vary w/c by +/- 10%."
+    }
+  }
+}
